@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiplayer Grid</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Multiplayer Grid</h1>
+            <div class="info-panel">
+                <div class="player-info">
+                    <span class="label">Your ID:</span>
+                    <span id="playerId" class="value">-</span>
+                </div>
+                <div class="online-count">
+                    <span class="label">Players Online:</span>
+                    <span id="playerCount" class="value">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="status-bar">
+                <div id="statusMessage" class="status-message"></div>
+                <div id="timerDisplay" class="timer-display hidden"></div>
+            </div>
+
+            <div class="grid-container">
+                <div id="grid" class="grid"></div>
+            </div>
+
+            <div class="controls">
+                <button id="historyBtn" class="btn btn-secondary">View History</button>
+                <button id="currentBtn" class="btn btn-primary hidden">Back to Current</button>
+            </div>
+        </main>
+
+        <div id="historyPanel" class="history-panel hidden">
+            <div class="history-header">
+                <h2>Update History</h2>
+                <button id="closeHistoryBtn" class="btn-close">&times;</button>
+            </div>
+            <div class="history-content">
+                <div id="historyTimeline" class="timeline"></div>
+            </div>
+        </div>
+
+        <div id="modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Enter Character</h3>
+                    <button id="closeModalBtn" class="btn-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="characterInput" maxlength="2" placeholder="Type a character" autocomplete="off">
+                    <div class="modal-actions">
+                        <button id="submitBtn" class="btn btn-primary">Submit</button>
+                        <button id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
